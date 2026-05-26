@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo App</title>
+</head>
+<body>
+
+    <h1>Python Todo App</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter task">
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {% if task.done %}
+                <strike>{{ task.task }}</strike>
+            {% else %}
+                {{ task.task }}
+            {% endif %}
+
+            <a href="/complete/{{ loop.index0 }}">Complete</a>
+            <a href="/delete/{{ loop.index0 }}">Delete</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
